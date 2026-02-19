@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillCraft Technology</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+/* ================= NAVBAR ================= */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    transition:0.4s;
+    z-index:1000;
+}
+
+nav.scrolled{
+    background:#111;
+    padding:15px 60px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.4);
+}
+
+.logo{
+    color:rgb(246, 239, 239);
+    font-size:24px;
+    font-weight:700;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#00e0ff;
+}
+
+.menu-toggle{
+    display:none;
+    font-size:28px;
+    color:white;
+    cursor:pointer;
+}
+
+/* ================= HERO ================= */
+.hero{
+    height:100vh;
+    background:linear-gradient(135deg,#4a576f,#243b55);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:55px;
+}
+
+.hero p{
+    margin-top:20px;
+    font-size:20px;
+    opacity:0.9;
+}
+
+.hero button{
+    margin-top:30px;
+    padding:12px 30px;
+    border:none;
+    background:#00e0ff;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero button:hover{
+    background:white;
+}
+
+/* ================= SECTIONS ================= */
+section{
+    padding:100px 60px;
+    text-align:center;
+}
+
+section h2{
+    font-size:36px;
+    margin-bottom:20px;
+}
+
+.about{
+    background:#f4f4f4;
+}
+
+.services .card-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+    margin-top:40px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.portfolio{
+    background:#f4f4f4;
+}
+
+.portfolio img{
+    width:100%;
+    border-radius:10px;
+}
+
+/* ================= CONTACT ================= */
+.contact form{
+    max-width:600px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.contact input,
+.contact textarea{
+    padding:12px;
+    border:1px solid #25377d;
+    border-radius:5px;
+}
+
+.contact button{
+    padding:12px;
+    border:none;
+    background:#243b55;
+    color:white;
+    cursor:pointer;
+}
+
+/* ================= FOOTER ================= */
+footer{
+    background:#f7f0f0;
+    color:rgb(11, 11, 11);
+    text-align:center;
+    padding:20px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+
+nav ul{
+    position:absolute;
+    top:70px;
+    right:0;
+    background:#111;
+    flex-direction:column;
+    width:200px;
+    display:none;
+    padding:20px;
+}
+
+nav ul.active{
+    display:flex;
+}
+
+.menu-toggle{
+    display:block;
+}
+
+.hero h1{
+    font-size:32px;
+}
+
+section{
+    padding:80px 20px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+    <img src="logo-light.svg" alt="Logo">
+    <div class="menu-toggle" id="menu-toggle">☰</div>
+    <ul id="menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+    <div>
+        <h1>Crafting Success through Technology</h1>
+        <p>Smart Scroll Navigation Experience and Creating success through navigation</p>
+        <button onclick="document.getElementById('contact').scrollIntoView()">Apply for Internship</button>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+    <h2>About Us</h2>
+    <p>SkillCraft Technology delivers creative web solutions with modern UI/UX design, responsive layouts and smooth interactions.
+        At SkillCraft Technology, we believe in the power of skills to shape futures. We are not just a company; we are craftsmen of talent, architects of opportunity, and builders of tomorrow. 
+        Through our comprehensive suite of services, we empower students to hone their skills, secure valuable internships, and embark on fulfilling career journeys.
+    </p>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+    <h2>Our Services</h2>
+    <div class="card-container">
+
+        <div class="card">
+            <h3>Web Development</h3>
+            <p>Modern responsive websites using latest technologies.</p>
+        </div>
+
+        <div class="card">
+            <h3>UI/UX Design</h3>
+            <p>Attractive and user-friendly interface design solutions.</p>
+        </div>
+
+        <div class="card">
+            <h3>Mobile App Development</h3>
+            <p>Cross-platform mobile application development.</p>
+        </div>
+
+        <div class="card">
+            <h3>Software Development</h3>
+            <p>Custom software solutions tailored to business needs.</p>
+        </div>
+
+        <div class="card">
+            <h3>Data Science</h3>
+            <p>Advanced analytics, machine learning and AI-driven insights.</p>
+        </div>
+
+        <div class="card">
+            <h3>Data Analyst</h3>
+            <p>Data visualization, reporting and business intelligence solutions.</p>
+        </div>
+
+    </div>
+</section>
+
+
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="5" placeholder="Your Message"></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 SkillCraft Technology | All Rights Reserved
+</footer>
+
+<script>
+window.addEventListener("scroll", function(){
+    document.getElementById("navbar")
+    .classList.toggle("scrolled", window.scrollY > 50);
+});
+
+document.getElementById("menu-toggle").onclick = function(){
+    document.getElementById("menu").classList.toggle("active");
+};
+</script>
+
+</body>
+</html>
